@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TLACUACHE JAROCHO - Edición Expandida</title>
+    <style>
+        /* PALETA DE COLORES ANIME / NEON */
+        :root {
+            --neon-rosa: #ff007f;
+            --neon-cian: #00f3ff;
+            --oscuro-fondo: #0a0a12;
+            --texto-claro: #ffffff;
+            --capa-bloques: rgba(15, 15, 27, 0.9);
+        }
+
+        /* CONFIGURACIÓN GENERAL AMPLIADA */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--oscuro-fondo);
+            color: var(--texto-claro);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* VIDEO DE FONDO FIJO */
+        #video-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.35;
+        }
+
+        .filtro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10,10,18,0.85) 0%, rgba(0,0,0,0.75) 100%);
+            z-index: -1;
+        }
+
+        /* MENÚ DE NAVEGACIÓN ANCHO COMPLETO */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 18, 0.98);
+            padding: 20px 40px; /* Más espacio interno */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--neon-rosa);
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+        }
+
+        .logo {
+            font-size: 1.8rem; /* Letra más grande */
+            font-weight: bold;
+            color: var(--neon-cian);
+            text-shadow: 0 0 10px var(--neon-cian);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .menu-botones {
+            display: flex;
+            gap: 25px; /* Más separación */
+        }
+
+        .btn-nav {
+            color: var(--texto-claro);
+            text-decoration: none;
+            padding: 10px 22px; /* Botones más grandes */
+            border: 1px solid var(--neon-cian);
+            border-radius: 4px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--neon-cian);
+            color: var(--oscuro-fondo);
+            box-shadow: 0 0 20px var(--neon-cian);
+            font-weight: bold;
+        }
+
+        /* ENCABEZADO GIGANTE (HERO SECTION) */
+        header {
+            text-align: center;
+            padding: 160px 40px; /* Mucho más alto */
+        }
+
+        header h1 {
+            font-size: 5rem; /* Título masivo */
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 25px var(--neon-rosa), 0 0 50px var(--neon-rosa);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            font-size: 1.6rem; /* Subtítulo más grande */
+            color: var(--neon-cian);
+            margin-top: 20px;
+        }
+
+        /* CONTENEDOR MÁXIMO (AUMENTADO A 1400PX PARA MÁXIMA AMPLITUD) */
+        .contenedor {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* SECCIONES MÁS GRANDES y ESPACIADAS */
+        section {
+            background: var(--capa-bloques);
+            padding: 60px; /* Más espacio interno */
+            margin-bottom: 80px; /* Más separación entre bloques */
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        h2 {
+            color: var(--neon-cian);
+            font-size: 2.5rem; /* Títulos de sección más grandes */
+            border-left: 6px solid var(--neon-rosa);
+            padding-left: 20px;
+            margin-top: 0;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        p {
+            line-height: 1.9;
+            font-size: 1.25rem; /* Texto de lectura más grande */
+            color: #d1d1e0;
+        }
+
+        /* CUADRÍCULA DE TARJETAS EXPANDIDA (4 COLUMNAS EN PANTALLAS GRANDES) */
+        .grid-personajes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; /* Más espacio entre tarjetas */
+            margin-top: 40px;
+        }
+
+        .tarjeta-anime {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border 0.3s ease;
+        }
+
+        .tarjeta-anime:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-rosa);
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.35);
+        }
+
+        .img-anime {
+            width: 100%;
+            height: 250px; /* Imágenes más altas */
+            object-fit: cover;
+            border-bottom: 2px solid var(--neon-cian);
+        }
+
+        .tarjeta-info {
+            padding: 25px;
+        }
+
+        .tarjeta-info h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        /* BOTONES DE ACCIÓN MÁS GRANDES */
+        .btn-accion {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--neon-rosa), #b30059);
+            color: white;
+            text-decoration: none;
+            padding: 16px 36px; /* Botón gigante */
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 0, 127, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-accion:hover {
+            box-shadow: 0 0 30px var(--neon-rosa);
+            transform: scale(1.05);
+        }
+
+        /* FORMULARIO ESTILIZADO CON FOCO */
+        input:focus, textarea:focus {
+            border-color: var(--neon-rosa) !important;
+            box-shadow: 0 0 15px var(--neon-rosa);
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* PIE DE PÁGINA MÁS ANCHO */
+        footer {
+            text-align: center;
+            padding: 60px 40px;
+            background: #05050a;
+            border-top: 2px solid rgba(255,255,255,0.05);
+            color: #666680;
+            font-size: 1.1rem;
+        }
+
+        footer span {
+            color: var(--neon-rosa);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VIDEO DE FONDO -->
+    <video autoplay muted loop id="video-fondo">
+        <source src="" type="video/mp4">
+    </video>
+    <div class="filtro-overlay"></div>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <a href="#" class="logo">ANIME_NEXUS_MAX</a>
+        <div class="menu-botones">
+            <a href="#inicio" class="btn-nav">Inicio</a>
+            <a href="#bloques" class="btn-nav">Contenido</a>
+            <a href="#galeria" class="btn-nav">Galería</a>
+            <a href="#comentarios" class="btn-nav">Comentarios</a>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO MASIVO -->
+    <header id="inicio">
+        <h1>OXXO ES TLACUACHE Y DE VERACRUZ DE NOMBRE.....</h1>
+        <p>Una plataforma inmersiva expandida para CONOCER LA HISTORIA DE UN TLACUACHE DE NOMBRE ADALBIERTO.</p>
+    </header>
+
+    <!-- CONTENIDO GENERAL EN FORMATO ANCHO -->
+    <div class="contenedor">
+
+        <!-- SECCIÓN 1: INTRODUCCIÓN GENERAL -->
+        <section>
+            <h2>01 // Planteamiento del Tema Ampliado</h2>
+            <p>Esta sección cuenta con un espacio de visualización masivo. Está diseñada para colocar textos largos, ensayos, descripciones de proyectos o marcos teóricos completos sin que el contenido se sienta apretado. Puedes estructurar múltiples párrafos con total libertad creativa.</p>
+            <p>La tipografía ha sido ampliada a 1.25rem para garantizar una lectura sumamente cómoda y profesional desde monitores Full HD y 4K, manteniendo un contraste impecable con los efectos neón traseros.</p>
+            <a href="#bloques" class="btn-accion">Explorar Bloques de Información</a>
+        </section>
+
+        <!-- SECCIÓN 2: CUATRO TARJETAS DE CONTENIDO (MÁS GRANDE Y COMPLETO) -->
+        <section id="bloques">
+            <h2>02 // Módulos Temáticos de Investigación</h2>
+            <p>A continuación se despliegan cuatro bloques independientes. Modifica el título y la descripción de cada tarjeta para adaptarlo a las subdivisiones de tu tema:</p>
+
+            <div class="grid-personajes">
+                
+                <!-- Tarjeta 1 -->
+                <div class="tarjeta-anime">
+                    <img src="https://unsplash.com" alt="Anime Art 1" class="img-anime">
+                    <div class="tarjeta-info">
+                        <h3>Módulo A: Historia</h3>
+                        <p>Descripción detallada del primer pilar. Añade fechas, antecedentes clave o el origen del tema que expones.</p>
+                        <a href="https://unsplash.com" target="_blank" class="btn-nav" style="display:inline-block; font-size:0.85rem; margin-top:10px;">Ver en Alta Resolución</a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="tarjeta-anime">
+                    <img src="https://unsplash.com" alt="Anime Art 2" class="img-anime">
+                    <div class="tarjeta-info">
+                        <h3>Módulo B: Diseño</h3>
+                        <p>Detalles del estilo estético o técnico. Perfecto para argumentar aspectos visuales, mecánicas o metodologías.</p>
+                        <a href="https://unsplash.com" target="_blank" class="btn-nav" style="display:inline-block; font-size:0.85rem; margin-top:10px;">Ver en Alta Resolución</a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="tarjeta-anime">
+                    <img src="https://unsplash.com" alt="Anime Art 3" class="img-anime">
+                    <div class="tarjeta-info">
+                        <h3>Módulo C: Impacto</h3>
+                        <p>Analiza las consecuencias directas de tu investigación en la cultura actual o el mercado globalizado.</p>
+                        <a href="https://unsplash.com" target="_blank" class="btn-nav" style="display:inline-block; font-size:0.85rem; margin-top:10px;">Ver en Alta Resolución</a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="tarjeta-anime">
+                    <img src="https://unsplash.com" alt="Anime Art 4" class="img-anime">
+                    <div class="tarjeta-info">
+                        <h3>Módulo D: Evolución</h3>
+                        <p>Proyecciones futuras del tema, conclusiones avanzadas o reflexiones finales sobre los datos analizados.</p>
+                        <a href="https://unsplash.com" target="_blank" class="btn-nav" style="display:inline-block; font-size:0.85rem; margin-top:10px;">Ver en Alta Resolución</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GALERÍA DE PANTALLA COMPLETA -->
+        <section id="galeria">
+            <h2>03 // Galería e Infografía Destacada</h2>
+            <p>Esta sección aprovecha la amplitud horizontal máxima de la plantilla. Ideal para colocar un mapa mental, un póster, una infografía detallada o una imagen panorámica de alta calidad que ilustre tu tema central.</p>
+            
+            <img src="https://unsplash.com" alt="Wallpaper Panorámico" style="width:100%; max-height:500px; object-fit:cover; border-radius:12px; border: 2px solid var(--neon-rosa); margin: 20px 0;">
+        </section>
+
+        <!-- SECCIÓN 4: FORMULARIO DE COMENTARIOS COMPLETO -->
+        <section id="comentarios">
+            <h2>04 // Panel de Retroalimentación o Registro</h2>
+            <p>Deja tus datos e impresiones de la investigación en los campos ampliados de este formulario:</p>
+            
+            <form action="#" method="POST" style="margin-top: 35px; display: flex; flex-direction: column; gap: 25px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label for="usuario" style="color: var(--neon-cian); font-weight: bold; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">Nombre Completo / Alias:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Ej. Asuka_Langley" required 
+                           style="background: rgba(255,255,255,0.05); border: 2px solid var(--neon-cian); padding: 16px; border-radius: 8px; color: white; font-size: 1.1rem; outline: none; transition: 0.3s;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label for="correo" style="color: var(--neon-cian); font-weight: bold; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">Correo Electrónico Corporativo o Personal:</label>
+                    <input type="email" id="correo" name="correo" placeholder="ejemplo@dominio.com" required
+                           style="background: rgba(255,255,255,0.05); border: 2px solid var(--neon-cian); padding: 16px; border-radius: 8px; color: white; font-size: 1.1rem; outline: none; transition: 0.3s;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label for="mensaje" style="color: var(--neon-cian); font-weight: bold; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">Aportaciones o Comentarios Adicionales:</label>
+                    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tus observaciones completas sobre la presentación aquí..." required
+                              style="background: rgba(255,255,255,0.05); border: 2px solid var(--neon-cian); padding: 16px; border-radius: 8px; color: white; font-size: 1.1rem; outline: none; resize: none; transition: 0.3s; font-family: inherit;"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px;">
+                    <button type="submit" class="btn-accion" style="border: none; cursor: pointer;">Enviar Información Al Servidor</button>
+                    <a href="#inicio" class="btn-accion" style="background: transparent; border: 2px solid var(--neon-cian); box-shadow: none;">Volver al Inicio ↑</a>
+                </div>
+
+            </form>
+        </section>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Proyecto Premium en Pantalla Completa | Diseñado por <span>Tu Nombre Aquí</span> | © 2026</p>
+    </footer>
+
+</body>
+</html>
